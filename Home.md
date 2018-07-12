@@ -31,7 +31,7 @@ Using PostgreSQL-unit:-
 11. Insert sensor with one observable property sensor in istsos3 using 
     [http://istsos.org/en/v3.0.0-Beta/index.html](http://istsos.org/en/v3.0.0-Beta/index.html)
                                              OR
-    Insert Sensor
+    '''Insert Sensor
     `{`
     `"action": "CREATE_SENSOR",`
     `"data": {`
@@ -65,7 +65,7 @@ Using PostgreSQL-unit:-
     `        }`
     `     }`
     `  }`
-    `}`
+    `}`'''
 
     Insert Observation any valid data like bellinzona with one observable property
 `{`
