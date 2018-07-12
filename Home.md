@@ -32,70 +32,70 @@ Using PostgreSQL-unit:-
     [http://istsos.org/en/v3.0.0-Beta/index.html](http://istsos.org/en/v3.0.0-Beta/index.html)
                                              OR
     Insert Sensor
-    `{
-    "action": "CREATE_SENSOR",
-    "data": {
-        "name": "belin",
-        "fixed": true,
-        "procedure": "belin",
-        "procedure_description_format": ["http://www.opengis.net/sensorML/1.0.1"],
-        "observable_properties": [
-            {
-                "name": "temperature",
-                "definition": "urn:ogc:def:parameter:x-istsos:1.0:temperature",
-                "uom": "°C",
-                "type": "http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement"
-            }
-        ],
-        "observation_types": [
-            "http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement"
-        ],
-        "foi_type": "http://www.opengis.net/def/samplingFeatureType/OGC-OM/2.0/SF_SamplingPoint",
-        "sampled_foi": {
-            "identifier": "beline_foi",
-            "name": "beline_foi",
-            "type": "http://www.opengis.net/def/samplingFeatureType/OGC-OM/2.0/SF_SamplingPoint",
-            "shape": {
-                "type": "Point",
-                "coordinates": [
-                    0.0,
-                    0.0,
-                    0.0
-                ]
-            }
-        }
-    }
-}`
+    `{`
+    `"action": "CREATE_SENSOR",`
+    `"data": {`
+    `   "name": "belin",`
+    `    "fixed": true,`
+    `    "procedure": "belin",`
+    `    "procedure_description_format": ["http://www.opengis.net/sensorML/1.0.1"],`
+    `    "observable_properties": [`
+    `        {`
+    `            "name": "temperature",`
+    `            "definition": "urn:ogc:def:parameter:x-istsos:1.0:temperature",`
+    `            "uom": "°C",`
+    `            "type": "http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement"`
+    `        }`
+    `    ],`
+    `    "observation_types": [`
+    `        "http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement"`
+    `    ],`
+    `    "foi_type": "http://www.opengis.net/def/samplingFeatureType/OGC-OM/2.0/SF_SamplingPoint",`
+    `    "sampled_foi": {`
+    `        "identifier": "beline_foi",`
+    `       "name": "beline_foi",`
+    `        "type": "http://www.opengis.net/def/samplingFeatureType/OGC-OM/2.0/SF_SamplingPoint",`
+    `        "shape": {`
+    `            "type": "Point",`
+    `            "coordinates": [`
+    `                0.0,`
+    `                0.0,`
+    `                0.0`
+    `            ]`
+    `        }`
+    `     }`
+    `  }`
+    `}`
 
     Insert Observation any valid data like bellinzona with one observable property
-`{
-    "action": "INSERT_OBSERVATIONS",
-    "data": [{
-        "offering": "belin",
-        "procedure": "belin",
-        "type": "http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement",
-        "featureOfInterest": {
-            "href": "beline_foi"
-        },
-        "phenomenonTime": {
-            "timeInstant": {
-                "instant": "2015-05-03T16:30:00.000000+0200"
-            }
-        },
-        "resultTime": {
-            "timeInstant": {
-                "instant": "2015-06-03T16:30:00.000000+0200"
-            }
-        },
-        "result": 28.3,
-        "observedProperty": {
-            "name": "temperature",
-            "def": "urn:ogc:def:parameter:x-istsos:1.0:temperature",
-            "uom": "°C",
-            "type": "http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement"
-        }
-    }]
-}`
+`{`
+    `"action": "INSERT_OBSERVATIONS",`
+    `"data": [{`
+        `"offering": "belin",`
+        `"procedure": "belin",`
+        `"type": "http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement",`
+        `"featureOfInterest": {`
+        `    "href": "beline_foi"`
+        `},`
+        `"phenomenonTime": {`
+        `    "timeInstant": {`
+        `        "instant": "2015-05-03T16:30:00.000000+0200"`
+        `    }`
+        `},`
+        `"resultTime": {`
+        `    "timeInstant": {`
+        `        "instant": "2015-06-03T16:30:00.000000+0200"`
+        `    }`
+        `},`
+        `"result": 28.3,`
+        `"observedProperty": {`
+        `    "name": "temperature",`
+        `    "def": "urn:ogc:def:parameter:x-istsos:1.0:temperature",`
+        `    "uom": "°C",`
+        `    "type": "http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement"`
+        `}`
+    `}]`
+`}`
 
 12. Fetch Observation of any offering from istsos3 and change `in_unit` variable according to specific unit below script 
 `{
