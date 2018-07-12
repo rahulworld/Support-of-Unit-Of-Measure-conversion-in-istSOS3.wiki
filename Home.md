@@ -120,7 +120,10 @@ Welcome to the Support-of-Unit-Of-Measure-conversion-in-istSOS3 wiki!
 }
 ```
 ###`Take Data as array, array2, vega and default data format as user specific unit after change subtype above script.`
-
+`Remember if istsos3 give error there is no unit extension then create manually in istsos3 database in postgresql database using` 
+```
+create extension unit;  
+```
 
 ## Using Pint
 ###Cons
