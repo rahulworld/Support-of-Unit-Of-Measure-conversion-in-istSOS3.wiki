@@ -1,6 +1,6 @@
 Welcome to the Support-of-Unit-Of-Measure-conversion-in-istSOS3 wiki!
 
-Using PostgreSQL-unit:-
+## Using PostgreSQL_unit
 
 1. Clone this Repo. 
 `git clone https://github.com/ChristophBerg/postgresql-unit.git`
@@ -117,5 +117,42 @@ Using PostgreSQL-unit:-
         "responseFormat": "application/json;subtype='array'"
     },
     "in_unit":"°F"
+}
+```
+###`Take Data as array, array2, vega and default data format as user specific unit.`
+
+
+## Using Pint
+###Cons
+It is not good for unit conversion it takes lot of time.
+It is not extensible for user can't understand istsos units like °C unlike in postgresql-unit and gave error when we convert data from degC from degF in istsos3.
+It has ambiguity. 
+It Can't convert unit of data without user's knowledge of pint libraries in istsos3. 
+
+###Work 
+1. In this we also give value of `from_unit` obeservable property uom according to pint like `°F` as `degF`.
+2. also give value of user specific unit `to_unit` like `°K` as `degK`.
+3. It gave error unit conversion like `°C` as `degC` to any other temperature unit.
+
+Use this post script for pint only for array type data.
+```{
+    "action": "UNIT_CONVERSION_USING_POSTGRESQL_UNIT",
+    "data": {
+        "offerings": ["belin","belin"],
+        "observedProperties": [
+            "urn:ogc:def:parameter:x-istsos:1.0:temperature"
+        ],
+        "temporal": {
+            "reference": "om:phenomenonTime",
+            "fes": "during",
+            "period": [
+                "2015-05-03T16:30:00.000000+0200",
+                "2015-06-03T16:30:00.000000+0200"
+            ]
+        },
+        "responseFormat": "application/json;subtype='array'"
+    },
+    "from_unit":"degF"
+    "to_unit":"degK"
 }
 ```
