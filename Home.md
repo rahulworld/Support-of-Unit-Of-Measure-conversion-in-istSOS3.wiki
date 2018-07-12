@@ -119,7 +119,7 @@ Welcome to the Support-of-Unit-Of-Measure-conversion-in-istSOS3 wiki!
     "in_unit":"°F"
 }
 ```
-###`Take Data as array, array2, vega and default data format as user specific unit.`
+###`Take Data as array, array2, vega and default data format as user specific unit after change subtype above script.`
 
 
 ## Using Pint
