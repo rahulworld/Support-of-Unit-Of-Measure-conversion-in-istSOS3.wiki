@@ -64,7 +64,8 @@ Using PostgreSQL-unit:-
             }
         }
     }
-}```
+}
+```
 
     Insert Observation any valid data like bellinzona with one observable property
 ```{
@@ -94,7 +95,8 @@ Using PostgreSQL-unit:-
             "type": "http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement"
         }
     }]
-}```
+}
+```
 
 12. Fetch Observation of any offering from istsos3 and change `in_unit` variable according to specific unit below script 
 ```{
@@ -115,4 +117,5 @@ Using PostgreSQL-unit:-
         "responseFormat": "application/json;subtype='array'"
     },
     "in_unit":"°F"
-}```
+}
+```
