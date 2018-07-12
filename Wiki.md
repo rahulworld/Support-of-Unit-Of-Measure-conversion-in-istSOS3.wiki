@@ -129,10 +129,10 @@ create extension unit;
 
 ## Using Pint
 ###Cons
-It is not good for unit conversion it takes lot of time.
-It is not extensible for user can't understand istsos units like °C unlike in postgresql-unit and gave error when we convert data from degC from degF in istsos3.
-It has ambiguity. 
-It Can't convert unit of data without user's knowledge of pint libraries in istsos3. 
+1. It is not good for unit conversion it takes lot of time.
+2. It is not extensible for user can't understand istsos units like °C unlike in postgresql-unit and gave error 3. 3. When we convert data from degC from degF in istsos3.
+4. It has ambiguity. 
+5. It Can't convert unit of data without user's knowledge of pint libraries in istsos3. 
 
 ###Work 
 1. In this we also give value of `from_unit` obeservable property uom according to pint like `°F` as `degF`.
