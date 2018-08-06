@@ -8,9 +8,9 @@ Welcome to the Support-of-Unit-Of-Measure-conversion-in-istSOS3 wiki!
 2. `cd postgresql-unit`
 
 3. Change postgresql-server-dev-(10, 9.5 etc.) according to your installation configuration
-   `sudo apt-get install build-essential postgresql-server-dev-10 flex bison`
-   `make PG_CONFIG=/usr/lib/postgresql/10/bin/pg_config`
-   `sudo make install PG_CONFIG=/usr/lib/postgresql/10/bin/pg_config`
+`sudo apt-get install build-essential postgresql-server-dev-10 flex bison`
+`make PG_CONFIG=/usr/lib/postgresql/10/bin/pg_config`
+`sudo make install PG_CONFIG=/usr/lib/postgresql/10/bin/pg_config`
 
 4. For more detail postgresql-unit [https://github.com/ChristophBerg/postgresql-unit](https://github.com/ChristophBerg/postgresql-unit).
 
@@ -31,7 +31,8 @@ Welcome to the Support-of-Unit-Of-Measure-conversion-in-istSOS3 wiki!
 11. Insert sensor with one observable property sensor in istsos3 using 
     [http://istsos.org/en/v3.0.0-Beta/index.html](http://istsos.org/en/v3.0.0-Beta/index.html)
                                              OR
-```{
+``` 
+{
     "action": "CREATE_SENSOR",
     "data": {
         "name": "belin",
@@ -68,15 +69,14 @@ Welcome to the Support-of-Unit-Of-Measure-conversion-in-istSOS3 wiki!
 ```
 
     Insert Observation any valid data like bellinzona with one observable property
-```{
-    "action": "INSERT_OBSERVATIONS",
+```
+{
+"action": "INSERT_OBSERVATIONS",
     "data": [{
         "offering": "belin",
         "procedure": "belin",
         "type": "http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement",
-        "featureOfInterest": {
-            "href": "beline_foi"
-        },
+        "featureOfInterest": "beline_foi",
         "phenomenonTime": {
             "timeInstant": {
                 "instant": "2003-08-05T00:00:00+02:00"
@@ -99,45 +99,133 @@ Welcome to the Support-of-Unit-Of-Measure-conversion-in-istSOS3 wiki!
 ```
 
 12. Fetch Observation of any offering from istsos3 and change `in_unit` variable according to specific unit below script 
-```{
+```
+{
     "action": "UNIT_CONVERSION_USING_POSTGRESQL_UNIT",
     "data": {
-        "offerings": ["belin","belin"],
+        "offerings": ["belin"],
         "observedProperties": [
             "urn:ogc:def:parameter:x-istsos:1.0:temperature"
         ],
-        "temporal": {
-            "reference": "om:phenomenonTime",
-            "fes": "during",
-            "period": [
-                "2015-05-03T16:30:00.000000+0200",
-                "2015-06-03T16:30:00.000000+0200"
-            ]
-        },
-        "responseFormat": "application/json;subtype='array'"
-    },
-    "in_unit":"°F"
+        "download_file": {
+	    	"file_name": "testing3",
+	    	"location": "istsos/plugins/unit_con_post/download_file/"
+    	},
+        "in_unit":"degK",
+	    "operation": {
+	    	"type":"mul",
+	    	"qty": "10",
+	    	"unit": "degK"
+	    },
+	    "responseFormat": "application/json;subtype='array'"
+    }
 }
 ```
-###```Take Data as array, array2, vega and default data format as user specific unit after change subtype above script.
+#### Take Data as `array`, `array2`, `vega` and `default data` format as user specific unit after change subtype above script in `responseFormat`.
+
 ```
-```Remember if istsos3 give error there is no unit extension then create manually in istsos3 database in postgresql database using.
+Remember if istsos3 give error there is no unit extension then create manually in istsos3 database in postgresql database using.
 ``` 
 ```
 create extension unit;  
 ```
 
+### Unit Conversion in other specific units and perform operation with magnitude (`addition`, `subtraction`, `multiplication` and `division`) in other specific units will work.
+
+### Some  Specific `Units` using `UNIT_CONVERSION_USING_POSTGRESQL_UNIT` action.
+
+| Properties | types |
+| ------ | ------ |
+| Temperature | °C, °K, °F, °R |
+| Length | mm, cm, in, ft, m, km, mi, fathom |
+| Time | ns, ms, s, min, h, d, week, month, year |
+| Frequency | Hz, mHz, kHz, MHz, GHz, THz, rpm, deg/s, radian/s |
+| Speed | mm/s, cm/s, m/s, m/h, in/s, ft/s, mi/h, knot |
+| Area | mm^2, cm^2, m^2, ha, km^2, in^2, ft^2, acre, mi^2 |
+| Volume | mm^3, cm^3, m^3, in^3, ft^3, ml, l, kl, tsp, cup, qt, gal, yd^3 |
+| Mass | mcg, mg, g, kg, oz, lb, mt, t |
+| Flow | mm^3/s, cm^3/s, cl/s, dl/s, ml/s, l/s, l/min/ l/h, kl/s, in^3/s, ft^3/s, tsp/s, cup/s, qt/s, gal/s, gal/min, yd^3/s |
+| Pace | s/m, min/m, s/ft, min/km |
+| Storage | byte, B, kB, KB, MB, GB, TB |
+| Volumetric Analysis | ppm, ppb, ppt |
+| Volt | mV, V, kV |
+| Current | A, mA, kA |
+| Power | mW, W, kW, MW, GW |
+| Energy | mWh, Wh, MWh, GWh, J, kJ |
+| Angle | deg, radian, arcmin, arcsec |
+| Capacitance | pC, nC, μC, mC, C |
+| Force | N, kN, lbf |
+| Acceleration | gravity, m/s^2 |
+
+### `NOTE`: For `Regional` and `more units` visit
+##### [https://github.com/ChristophBerg/postgresql-unit/blob/master/definitions.units](https://github.com/ChristophBerg/postgresql-unit/blob/master/definitions.units). 
+
+## Operation 
+### Addition
+```
+{
+    "action": "UNIT_CONVERSION_USING_POSTGRESQL_UNIT",
+    "data": {
+        "offerings": ["belin"],
+        "observedProperties": [
+            "urn:ogc:def:parameter:x-istsos:1.0:temperature"
+        ],
+        "in_unit":"°K",
+	    "operation": {
+	    	"type":"add",
+	    	"qty": "10",
+	    	"unit": "°K"
+	    },
+	    "responseFormat": "application/json;subtype='array'"
+    }
+}
+```
+##### `Note:` if `qty` is `None` it will be `0 (add, sub)`, `1 (mul, div)`.
+#
+##### `Note:` if `unit` is `None` it will be `default uom`.
+#
+##### Case 1: only `in_unit` exits.
+1. Only unit conversion take place and final uom will be `in_unit`.
+##### Case 2: `in_unit`, `operation`, `unit` all are exits.
+1. First addition operation perform `data.add(qty, unit)`.
+2. Then unit conversion take place and final uom will be `in_unit`.
+##### Case 3: only `operation`, `unit` are exits.
+1. First addition operation perform `data.add(qty, unit)`.
+
+### Subtration
+##### `Note` operation `type` : `sub` only change same as addition.
+#
+### Multiplication
+##### `Note` operation `type` : `mul`.
+#
+##### Case 1: only `in_unit` exits.
+1. Only unit conversion take place and final uom will be `in_unit`.
+##### Case 2: `in_unit`, `operation`, `unit` all are exits.
+1. First multiplication operation perform `data.mul(qty, unit)`.
+2. Then unit conversion take place and final uom will be `in_unit * unit`.
+##### Case 3: `in_unit`, `operation` are exits.
+1. First multiplication operation perform `data.mul(qty, in_unit)`.
+2. Then unit conversion take place and final uom will be `in_unit * in_unit`.
+##### Case 4: only `operation`, `unit` are exits.
+1. Only multiplication take place and final uom will be `default_uom * unit`.
+
+### Division
+##### `Note` operation `type` : `div` only change same as multiplication.
+#
 ## Using Pint
-###Cons
+### Cons
 1. It is not good for unit conversion it takes lot of time.
 2. It is not extensible for user can't understand istsos units like °C unlike in postgresql-unit and gave error 3. 3. When we convert data from degC from degF in istsos3.
 4. It has ambiguity. 
 5. It Can't convert unit of data without user's knowledge of pint libraries in istsos3. 
 
-###Work 
+### Work 
 1. In this we also give value of `from_unit` obeservable property uom according to pint like `°F` as `degF`.
 2. also give value of user specific unit `to_unit` like `°K` as `degK`.
 3. It gave error unit conversion like `°C` as `degC` to any other temperature unit.
+
+### Installation
+`sudo pip3 install pint`
 
 Use this post script for pint only for array type data.
 ```{
