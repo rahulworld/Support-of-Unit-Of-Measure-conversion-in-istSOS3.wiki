@@ -102,6 +102,7 @@ sudo make install PG_CONFIG=/usr/lib/postgresql/10/bin/pg_config
 
 12. Fetch Observation of any offering from istsos3 and change `in_unit` variable according to specific unit below script 
 13. `in_unit` Lookup Table [Lookup Table](https://github.com/rahulworld/Support-of-Unit-Of-Measure-conversion-in-istSOS3/wiki/Lookup-Table-POSTGRESQL_UNIT_CONVERSION).
+
 ```
 {
     "action": "UNIT_CONVERSION_USING_POSTGRESQL_UNIT",
@@ -162,6 +163,8 @@ create extension unit;
 
 ### `NOTE`: For `Regional` and `more units` visit
 ##### [https://github.com/ChristophBerg/postgresql-unit/blob/master/definitions.units](https://github.com/ChristophBerg/postgresql-unit/blob/master/definitions.units). 
+
+##### `NOTE:`Temprature conversion don't use `°C` directly in operations because of it behaves difference between temprature as `1 °K` so perform operations using `°K`.
 
 ## Operations 
 ### Addition
