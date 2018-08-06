@@ -8,9 +8,11 @@ Welcome to the Support-of-Unit-Of-Measure-conversion-in-istSOS3 wiki!
 2. `cd postgresql-unit`
 
 3. Change postgresql-server-dev-(10, 9.5 etc.) according to your installation configuration
-`sudo apt-get install build-essential postgresql-server-dev-10 flex bison`
-`make PG_CONFIG=/usr/lib/postgresql/10/bin/pg_config`
-`sudo make install PG_CONFIG=/usr/lib/postgresql/10/bin/pg_config`
+```
+sudo apt-get install build-essential postgresql-server-dev-10 flex bison
+make PG_CONFIG=/usr/lib/postgresql/10/bin/pg_config
+sudo make install PG_CONFIG=/usr/lib/postgresql/10/bin/pg_config
+```
 
 4. For more detail postgresql-unit [https://github.com/ChristophBerg/postgresql-unit](https://github.com/ChristophBerg/postgresql-unit).
 
@@ -160,7 +162,7 @@ create extension unit;
 ### `NOTE`: For `Regional` and `more units` visit
 ##### [https://github.com/ChristophBerg/postgresql-unit/blob/master/definitions.units](https://github.com/ChristophBerg/postgresql-unit/blob/master/definitions.units). 
 
-## Operation 
+## Operations 
 ### Addition
 ```
 {
@@ -212,6 +214,34 @@ create extension unit;
 ### Division
 ##### `Note` operation `type` : `div` only change same as multiplication.
 #
+## Download CSV after unit conversion and operations
+```
+{
+    "action": "UNIT_CONVERSION_USING_POSTGRESQL_UNIT",
+    "data": {
+        "offerings": ["belin"],
+        "observedProperties": [
+            "urn:ogc:def:parameter:x-istsos:1.0:temperature"
+        ],
+        "download_file": {
+	    	"file_name": "testing3",
+	    	"location": "istsos/plugins/unit_con_post/download_file/"
+    	},
+        "in_unit":"degK",
+	    "operation": {
+	    	"type":"mul",
+	    	"qty": "10",
+	    	"unit": "degK"
+	    },
+	    "responseFormat": "application/json;subtype='array'"
+    }
+}
+```
+### Download 
+##### CSV file download after unit conversion and operations in files with all meta data and converted uom.
+- `file_name` not exits then file_name will be `default offering`.
+- `location` not exits then will be download on `istsos3` root folder.
+
 ## Using Pint
 ### Cons
 1. It is not good for unit conversion it takes lot of time.
