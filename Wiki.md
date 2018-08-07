@@ -266,21 +266,12 @@ Use this post script for pint only for array type data.
 {
     "action": "UNIT_CONVERSION_USING_PINT",
     "data": {
-        "offerings": ["belin","belin"],
+        "offerings": ["belin"],
         "observedProperties": [
             "urn:ogc:def:parameter:x-istsos:1.0:temperature"
         ],
-        "temporal": {
-            "reference": "om:phenomenonTime",
-            "fes": "during",
-            "period": [
-                "2015-05-03T16:30:00.000000+0200",
-                "2015-06-03T16:30:00.000000+0200"
-            ]
-        },
         "responseFormat": "application/json;subtype='array'",
-        "from_unit":"degF",
-        "to_unit":"degK"
+        "in_unit":"degF"
     }
 }
 ```
