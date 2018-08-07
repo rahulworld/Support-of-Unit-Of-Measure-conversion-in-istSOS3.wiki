@@ -262,8 +262,9 @@ create extension unit;
 `sudo pip3 install pint`
 
 Use this post script for pint only for array type data.
-```{
-    "action": "UNIT_CONVERSION_USING_POSTGRESQL_UNIT",
+```
+{
+    "action": "UNIT_CONVERSION_USING_PINT",
     "data": {
         "offerings": ["belin","belin"],
         "observedProperties": [
@@ -277,9 +278,36 @@ Use this post script for pint only for array type data.
                 "2015-06-03T16:30:00.000000+0200"
             ]
         },
-        "responseFormat": "application/json;subtype='array'"
-    },
-    "from_unit":"degF"
-    "to_unit":"degK"
+        "responseFormat": "application/json;subtype='array'",
+        "from_unit":"degF",
+        "to_unit":"degK"
+    }
 }
 ```
+
+### Some  Specific `Units` using `UNIT_CONVERSION_USING_PINT` action.
+
+| Properties | types |
+| ------ | ------ |
+| Temperature | degC, degK, degF, degR |
+| Length | mm, cm, in, ft, m, km, mi, fathom |
+| Time | ns, ms, s, min, hour, day, week, month, year |
+| Frequency | Hz, mHz, kHz, MHz, GHz, THz, rpm, deg/s, rad/s |
+| Speed | mm/s, cm/s, m/s, m/h, in/s, ft/s, mi/h, knot |
+| Area | mm^2, cm^2, m^2, ha, km^2, in^2, ft^2, acre, mi^2 |
+| Volume | mm^3, cm^3, m^3, in^3, ft^3, ml, l, kl, tsp, cup, qt, gal, yd^3 |
+| Mass | mg, g, kg, oz, lb, mt, t |
+| Flow | mm^3/s, cm^3/s, cl/s, dl/s, ml/s, l/s, l/min/ l/h, kl/s, in^3/s, ft^3/s, tsp/s, cup/s, qt/s, gal/s, gal/min, yd^3/s |
+| Pace | s/m, min/m, s/ft, min/km |
+| Storage | bit, byte, B, kB, MB, GB, TB |
+| Volt | mV, V, kV |
+| Current | A, mA, kA |
+| Power | mW, W, kW, MW, GW |
+| Energy | mWh, Wh, MWh, GWh, J, kJ |
+| Angle | deg, radian, arcmin, arcsec |
+| Capacitance | pC, nC, μC, mC, C |
+| Force | N, kN, lbf |
+| Acceleration | gravity, m/s^2 |
+
+### `NOTE`: For `Regional` and `more units` visit
+##### [https://github.com/hgrecco/pint/blob/master/pint/default_en.txt](https://github.com/hgrecco/pint/blob/master/pint/default_en.txt). 
