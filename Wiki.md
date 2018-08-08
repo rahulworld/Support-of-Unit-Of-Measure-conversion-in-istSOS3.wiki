@@ -231,11 +231,11 @@ create extension unit;
 	    	"file_name": "testing3",
 	    	"location": "istsos/plugins/unit_con_post/download_file/"
     	},
-        "in_unit":"degK",
+        "in_unit":"°K",
 	    "operation": {
 	    	"type":"mul",
 	    	"qty": "10",
-	    	"unit": "degK"
+	    	"unit": "°F"
 	    },
 	    "responseFormat": "application/json;subtype='array'"
     }
@@ -270,6 +270,15 @@ Use this post script for pint only for array type data.
         "observedProperties": [
             "urn:ogc:def:parameter:x-istsos:1.0:temperature"
         ],
+        "download_file": {
+	    	"file_name": "pint1",
+	    	"location": "istsos/plugins/unit_con_post/download_file/"
+    	},
+    	"operation": {
+	    	"type":"mul",
+	    	"qty": "1",
+	    	"unit": "degK"
+	    },
         "responseFormat": "application/json;subtype='array'",
         "in_unit":"degF"
     }
@@ -302,3 +311,7 @@ Use this post script for pint only for array type data.
 
 ### `NOTE`: For `Regional` and `more units` visit
 ##### [https://github.com/hgrecco/pint/blob/master/pint/default_en.txt](https://github.com/hgrecco/pint/blob/master/pint/default_en.txt). 
+
+## `NOTE:` All procedure for pint action `UNIT_CONVERSION_USING_PINT` is same as  action `UNIT_CONVERSION_USING_POSTGRESQL_UNIT`.
+
+## `Thank You`
