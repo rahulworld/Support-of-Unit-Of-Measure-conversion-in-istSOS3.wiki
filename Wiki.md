@@ -1,7 +1,6 @@
 #### Welcome to the Support-of-Unit-Of-Measure-conversion-in-istSOS3 wiki!
 
-## Using PostgreSQL_unit
-
+## Installation guide 
 1. Clone this Repo. 
 `git clone https://github.com/ChristophBerg/postgresql-unit.git`
 
@@ -16,7 +15,16 @@ sudo make install PG_CONFIG=/usr/lib/postgresql/10/bin/pg_config
 
 4. For more detail postgresql-unit [https://github.com/ChristophBerg/postgresql-unit](https://github.com/ChristophBerg/postgresql-unit).
 
-5. Clone istsos3 testing repo.
+5. Clone istsos3 main repo.
+`git clone https://github.com/istSOS/istsos3.git`
+download plugins using link [plugins link](https://www.dropbox.com/s/829rg5u78fk8sn6/plugins.zip?dl=0).
+extract plugins and paste in istsos3/istsos/plugins
+===================== OR =====================
+Clone istsos3 forked repo.
+`git clone git@github.com:rahulworld/istsos3.git`
+`Note:` for both process need to follow istsos3 installation guide.
+===================== OR =====================
+ Directly clone istsos3 testing repo.
    `git clone https://github.com/rahulworld/Support-of-Unit-Of-Measure-conversion-in-istSOS3`
 
 6. Install istsos3 Using main repo. documentation
@@ -99,9 +107,13 @@ sudo make install PG_CONFIG=/usr/lib/postgresql/10/bin/pg_config
     }]
 }
 ```
-
-12. Fetch Observation of any offering from istsos3 and change `in_unit` variable according to specific unit below script 
-13. `in_unit` Lookup Table [Lookup Table](https://github.com/rahulworld/Support-of-Unit-Of-Measure-conversion-in-istSOS3/wiki/Lookup-Table-POSTGRESQL_UNIT_CONVERSION).
+---
+---
+## Using PostgreSQL_unit
+1. Fetch Observation of any offering from istsos3 and change `in_unit` variable according to specific unit below script 
+2. `in_unit` Lookup Table [Lookup Table](https://github.com/rahulworld/Support-of-Unit-Of-Measure-conversion-in-istSOS3/wiki/Lookup-Table-POSTGRESQL_UNIT_CONVERSION).
+If you want to define complex unit then you can add units as user defined unit in lookup table for making units conversion easy.
+ `istsos3/istsos/plugins/unit_conv_post/lookUpTable.py`
 
 ```
 {
@@ -245,19 +257,16 @@ create extension unit;
 ##### CSV file download after unit conversion and operations in files with all meta data and converted uom.
 - `file_name` not exits then file_name will be `default offering`.
 - `location` not exits then will be download on `istsos3` root folder.
-
+ ---
+ ---
 ## Using Pint
-### Cons
-1. It is not good for unit conversion it takes lot of time.
-2. It is not extensible for user can't understand istsos units like °C unlike in postgresql-unit and gave error 3. 3. When we convert data from degC from degF in istsos3.
-4. It has ambiguity. 
-5. It Can't convert unit of data without user's knowledge of pint libraries in istsos3. 
+1. Fetch Observation of any offering from istsos3 and change `in_unit` variable according to specific unit below script 
+2. `in_unit` Lookup Table [Lookup Table](https://github.com/rahulworld/Support-of-Unit-Of-Measure-conversion-in-istSOS3/wiki/Lookup-Table-POSTGRESQL_UNIT_CONVERSION).
+If you want to define complex unit then you can add units as user defined unit in lookup table for making units conversion easy.
+ `istsos3/istsos/plugins/unit_conv_pint/lookUpTable.py`
 
-### Work 
-1. In this we also give value of `from_unit` obeservable property uom according to pint like `°F` as `degF`.
-2. also give value of user specific unit `to_unit` like `°K` as `degK`.
-3. It gave error unit conversion like `°C` as `degC` to any other temperature unit.
 
+`Note:` Temprature conversion don’t use `degC` directly in operations because of it behaves difference between temprature as `1 °K` so perform operations using `°K`.
 ### Installation
 `sudo pip3 install pint`
 
@@ -280,7 +289,7 @@ Use this post script for pint only for array type data.
 	    	"unit": "degK"
 	    },
         "responseFormat": "application/json;subtype='array'",
-        "in_unit":"degF"
+        "in_unit":"degK"
     }
 }
 ```
@@ -313,5 +322,7 @@ Use this post script for pint only for array type data.
 ##### [https://github.com/hgrecco/pint/blob/master/pint/default_en.txt](https://github.com/hgrecco/pint/blob/master/pint/default_en.txt). 
 
 ## `NOTE:` All procedure for pint action `UNIT_CONVERSION_USING_PINT` is same as  action `UNIT_CONVERSION_USING_POSTGRESQL_UNIT`.
+
+##### Take Data as `array` format as user specific unit after change subtype above script in `responseFormat`.
 
 ## `Thank You`
